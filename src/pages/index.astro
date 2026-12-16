@@ -3,17 +3,16 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout
-    title="home"
+    title="Home"
     description="APMA-CS at Brown. Aspiring cybersecurity vulnerability researcher."
 >
     <section class="space-y-8">
-        <div class="space-y-2">
-            <h1>thomas ha</h1>
+        <div class="space-y-3">
+            <h1>Thomas Ha</h1>
             <p class="text-sm">
-                applied math + computer science @ brown university
+                Applied Math + Computer Science @ Brown University
             </p>
             <div class="flex gap-4 text-sm">
-                <a href="mailto:hello@thomasha.me"> email </a>
                 <a href="https://github.com/thomasha1310" target="_blank">
                     github
                 </a>
@@ -23,32 +22,22 @@ import Layout from "../layouts/Layout.astro";
                 >
                     linkedin
                 </a>
-                <a href="/resume.pdf" rel="noopener noreferrer" target="_blank">
-                    résumé
-                </a>
             </div>
         </div>
 
         <p>
-            i'm an aspiring cybersecurity vulnerability researcher and software
-            developer. i spend my time learning about security, participating in
-            ctfs, and building resilient software.
+            I'm an aspiring cybersecurity vulnerability researcher and software
+            developer. I spend my time learning about security, participating in
+            CTFs, and building resilient software.
         </p>
 
         <div>
             <hr />
             <h2>CURRENTLY</h2>
             <p>
-                engineering a radiation-resilient operating system for brown
-                space engineering.
+                Engineering a radiation-resilient operating system for Brown
+                Space Engineering.
             </p>
-        </div>
-
-        <div>
-            <hr />
-            <h2>COURSEWORK</h2>
-            <p>csci 0190 (accelerated intro to computer science)</p>
-            <p>math 0350 (multivariable calculus with theory)</p>
         </div>
 
         <div>
@@ -67,13 +56,13 @@ import Layout from "../layouts/Layout.astro";
                             tetragon
                         </a>
                         <p class="text-sm mt-1">
-                            a full-stack tournament logistics platform for
-                            real-time operations. used by the{" "}
+                            Full-stack tournament logistics platform for
+                            real-time operations. Used by the{" "}
                             <a
                                 href="https://sharonmathscitourn.wixsite.com/smst"
                                 target="_blank"
                             >
-                                sharon math and science tournament
+                                Sharon Math and Science Tournament
                             </a>{" "}
                             for a 200+ person event.
                         </p>
@@ -89,11 +78,11 @@ import Layout from "../layouts/Layout.astro";
                             href="/projects/phishfence"
                             class="text-gray-200 font-medium hover:text-white transition-colors"
                         >
-                            phishfence
+                            PhishFence
                         </a>
                         <p class="text-sm mt-1">
-                            a phishing detection pipeline that explains its
-                            reasoning. achieved 99.3% accuracy on a custom
+                            Phishing email detection pipeline that explains its
+                            reasoning. Achieved 99.3% accuracy on a custom
                             dataset of 80,000+ emails.
                         </p>
                     </div>
@@ -107,23 +96,27 @@ import Layout from "../layouts/Layout.astro";
             <div class="flex flex-col space-y-6 mt-4">
                 <div class="flex flex-col sm:flex-row sm:gap-6">
                     <span class="text-sm text-gray-500 sm:w-16 shrink-0 sm:mt-0.5">
-                        mar 2026
+                        Mar. 2026
                     </span>
                     <div class="flex flex-col">
                         <a
                             href="/writeups/picoctf-2026"
                             class="text-gray-200 font-medium hover:text-white transition-colors"
                         >
-                            picoctf 2026
+                            picoCTF 2026
                         </a>
                         <p class="text-sm mt-1">
-                            sharon high school cybersecurity club, competing as
-                            sharon cyber. top 3% team globally. earned 13500 of
-                            14500 available points.
+                            Top 3% team globally, earned 13500 of 14500
+                            available points.
                         </p>
                     </div>
                 </div>
             </div>
         </div>
+
+        <footer>
+            <hr />
+            <p class="text-sm">Handmade with ❤️ by Thomas Ha.</p>
+        </footer>
     </section>
 </Layout>

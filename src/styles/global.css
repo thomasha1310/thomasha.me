@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
 
 @layer base {
     h1 {
@@ -7,7 +6,7 @@
     }
 
     h2 {
-        @apply text-xs tracking-widest uppercase font-light text-gray-400 mb-4;
+        @apply text-sm tracking-widest uppercase font-light text-gray-400 mb-4;
     }
 
     h3 {
@@ -20,6 +19,14 @@
 
     ul {
         @apply text-gray-400 space-y-2 flex flex-col;
+    }
+
+    article ul {
+        @apply list-disc pl-5 my-4;
+    }
+
+    article ol {
+        @apply list-decimal pl-5 my-4 text-gray-400 space-y-2;
     }
 
     a {
@@ -37,8 +44,9 @@
     pre code {
         @apply bg-transparent p-0 border-none text-inherit;
     }
+
     :not(pre) > code {
-        @apply text-gray-300 bg-[#222] px-1.5 pb-1 pt-1.5 rounded font-normal;
+        @apply text-gray-300 bg-[#222] px-1.5 py-0.5 rounded font-normal text-[0.875em];
     }
 
     :not(pre) > code::before,
@@ -46,8 +54,11 @@
         content: none !important;
     }
 
-    .katex,
+    .katex {
+        @apply text-gray-300;
+    }
+
     .katex-display {
-        @apply text-gray-400;
+        @apply text-gray-300 overflow-x-auto overflow-y-hidden py-2;
     }
 }

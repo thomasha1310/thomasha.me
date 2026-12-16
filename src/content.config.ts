@@ -10,9 +10,10 @@ const linkSchema = z.object({
 const baseSchema = z.object({
     title: z.string(),
     description: z.string(),
-    date: z.coerce.date(),
+    date: z.string().optional(),
     tags: z.array(z.string()).default([]),
     links: z.array(linkSchema).default([]),
+    note: z.string().optional(),
     draft: z.boolean().default(false),
 });
 

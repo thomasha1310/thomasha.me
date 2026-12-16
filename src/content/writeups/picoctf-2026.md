@@ -1,12 +1,11 @@
 ---
-title: "picoctf 2026"
-description: "competing as sharon cyber. top 3% team globally."
-date: "mar 2026"
+title: "picoCTF 2026"
+description: "Top 3% team globally."
 tags:
     - "ctfs"
     - "cryptography"
 links:
-    - label: "our team"
+    - label: "Our team"
       url: "https://learn.cylabacademy.org/teams/17496"
 ---
 
