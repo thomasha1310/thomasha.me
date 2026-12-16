@@ -6,21 +6,21 @@ import Layout from "../../layouts/Layout.astro";
     title="phishfence"
     description="a phishing detection pipeline that explains its reasoning."
 >
-    <a href="/" class="text-sm">return home</a>
+    <a href="/" class="text-sm">
+        return home
+    </a>
     <header class="mb-4 mt-4">
         <h4 class="text-sm text-gray-500">2025</h4>
         <h1 class="mb-4">phishfence</h1>
         <p>a phishing detection pipeline that explains its reasoning.</p>
-        <div
-            class="flex flex-wrap gap-x-4 gap-y-2 my-4 font-mono text-sm text-gray-500 lowercase"
-        >
+        <div class="flex flex-wrap gap-x-4 gap-y-2 my-4 font-mono text-sm text-gray-500 lowercase">
             <span class="rounded border border-[#333] px-2 py-0.5">python</span>
-            <span class="rounded border border-[#333] px-2 py-0.5"
-                >machine learning</span
-            >
-            <span class="rounded border border-[#333] px-2 py-0.5"
-                >phishing</span
-            >
+            <span class="rounded border border-[#333] px-2 py-0.5">
+                machine learning
+            </span>
+            <span class="rounded border border-[#333] px-2 py-0.5">
+                phishing
+            </span>
         </div>
         <div class="flex gap-4 text-sm">
             <a
@@ -74,18 +74,21 @@ import Layout from "../../layouts/Layout.astro";
             The most well-known online corpus of emails is the Enron corpus,
             which consists of mostly legitimate emails. We also added several
             datasets to supplement the number of phishing emails, including the
-            Nazario corpus, for a <a
+            Nazario corpus, for a{" "}
+            <a
                 href="https://github.com/thomasha1310/phishfence/blob/main/data/input/SOURCES.md"
-                target="_blank">total of six publicly available datasets</a
-            >.
+                target="_blank"
+            >
+                total of six publicly available datasets
+            </a>
+            .
         </p>
         <p>
             Although we were able to obtain a CSV file of each dataset, we found
             that many of the datasets had extraneous columns that were either
             not shared with the other datasets or were irrelevant to our task.
-            We trimmed each dataset to include only the <code>subject</code>, <code
-                >body</code
-            >, and <code>label</code> columns.
+            We trimmed each dataset to include only the <code>subject</code>,{" "}
+            <code>body</code>, and <code>label</code> columns.
         </p>
         <p>
             All duplicate rows and rows with missing values were removed. The
@@ -130,15 +133,18 @@ import Layout from "../../layouts/Layout.astro";
         <h2>limitations</h2>
         <p>
             When building a dataset for phishing, one major consideration is the
-            ratio of legitimate to phishing emails. <a
+            ratio of legitimate to phishing emails.{" "}
+            <a
                 href="https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets"
                 target="_blank"
-                >Class imbalance can lead to heavily skewed models</a
-            >, but artificially balancing the dataset can also lead to
-            prediction bias. In our case, we chose to use a larger set of
-            phishing emails to better capture the diverse nature of phishing
-            attacks. As a result, we must understand that the resulting model
-            may be biased toward predicting phishing emails.
+            >
+                Class imbalance can lead to heavily skewed models
+            </a>
+            , but artificially balancing the dataset can also lead to prediction
+            bias. In our case, we chose to use a larger set of phishing emails
+            to better capture the diverse nature of phishing attacks. As a
+            result, we must understand that the resulting model may be biased
+            toward predicting phishing emails.
         </p>
         <p>
             Additionally, our final pipeline makes use of Google's BERT language
