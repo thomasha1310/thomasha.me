@@ -1,122 +1,206 @@
 ---
+import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
+import NavLink from "../components/NavLink.astro";
+import ProjectListItem from "../components/ProjectListItem.astro";
+import WriteupListItem from "../components/WriteupListItem.astro";
+
+const projects = (
+    await getCollection("projects", ({ data }) => !data.draft)
+).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const writeups = (
+    await getCollection("writeups", ({ data }) => !data.draft)
+).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
 
 <Layout
-    title="Home"
-    description="APMA-CS at Brown. Aspiring cybersecurity vulnerability researcher."
+    title="Thomas Ha"
+    description="Aspiring vulnerability researcher and software engineer."
 >
-    <section class="space-y-8">
-        <div class="space-y-3">
-            <h1>Thomas Ha</h1>
-            <p class="text-sm">
-                Applied Math + Computer Science @ Brown University
-            </p>
-            <div class="flex gap-4 text-sm">
-                <a href="https://github.com/thomasha1310" target="_blank">
-                    github
-                </a>
-                <a
-                    href="https://www.linkedin.com/in/thomasha1310/"
-                    target="_blank"
-                >
-                    linkedin
-                </a>
-            </div>
-        </div>
+    <div class="mx-auto min-h-screen max-w-6xl px-6 py-12 md:px-12 md:py-20 lg:px-20 lg:py-0">
+        <div class="lg:flex lg:justify-between lg:gap-12">
+            <header class="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[46%] lg:flex-col lg:justify-between lg:py-24">
+                <div>
+                    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-ink">
+                        <a href="/">Thomas Ha</a>
+                    </h1>
+                    <h2 class="mt-3 text-lg sm:text-xl font-medium tracking-tight text-ink">
+                        Applied Math + Computer Science @ Brown
+                    </h2>
+                    <p class="mt-4 max-w-xs leading-normal text-ink-muted">
+                        I'm an aspiring cybersecurity vulnerability researcher
+                        and software engineer.
+                    </p>
 
-        <p>
-            I'm an aspiring cybersecurity vulnerability researcher and software
-            developer. I spend my time learning about security, participating in
-            CTFs, and building resilient software.
-        </p>
+                    <nav
+                        class="hidden lg:block mt-16"
+                        aria-label="In-page navigation"
+                    >
+                        <ul class="w-max">
+                            <NavLink id="about" label="About" />
+                            <NavLink id="experience" label="Experience" />
+                            <NavLink id="projects" label="Projects" />
+                            <NavLink id="writeups" label="Writeups" />
+                        </ul>
+                    </nav>
+                </div>
 
-        <div>
-            <hr />
-            <h2>CURRENTLY</h2>
-            <p>
-                Engineering a radiation-resilient operating system for Brown
-                Space Engineering.
-            </p>
-        </div>
-
-        <div>
-            <hr />
-            <h2>PROJECTS</h2>
-            <div class="flex flex-col space-y-6 mt-4">
-                <div class="flex flex-col sm:flex-row sm:gap-6">
-                    <span class="text-sm text-gray-500 sm:w-16 shrink-0 sm:mt-0.5">
-                        2026
-                    </span>
-                    <div class="flex flex-col">
+                <ul class="mt-8 flex items-center gap-5 text-ink-muted">
+                    <li>
                         <a
-                            href="/projects/tetragon"
-                            class="text-gray-200 font-medium hover:text-white transition-colors"
+                            href="https://github.com/thomasha1310"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="GitHub"
+                            class="block hover:text-accent transition-colors"
                         >
-                            tetragon
-                        </a>
-                        <p class="text-sm mt-1">
-                            Full-stack tournament logistics platform for
-                            real-time operations. Used by the{" "}
-                            <a
-                                href="https://sharonmathscitourn.wixsite.com/smst"
-                                target="_blank"
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                                class="h-5 w-5"
+                                aria-hidden="true"
                             >
-                                Sharon Math and Science Tournament
-                            </a>{" "}
-                            for a 200+ person event.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="flex flex-col sm:flex-row sm:gap-6">
-                    <span class="text-sm text-gray-500 sm:w-16 shrink-0 sm:mt-0.5">
-                        2025
-                    </span>
-                    <div class="flex flex-col">
-                        <a
-                            href="/projects/phishfence"
-                            class="text-gray-200 font-medium hover:text-white transition-colors"
-                        >
-                            PhishFence
+                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"></path>
+                            </svg>
                         </a>
-                        <p class="text-sm mt-1">
-                            Phishing email detection pipeline that explains its
-                            reasoning. Achieved 99.3% accuracy on a custom
-                            dataset of 80,000+ emails.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div>
-            <hr />
-            <h2>WRITEUPS</h2>
-            <div class="flex flex-col space-y-6 mt-4">
-                <div class="flex flex-col sm:flex-row sm:gap-6">
-                    <span class="text-sm text-gray-500 sm:w-16 shrink-0 sm:mt-0.5">
-                        Mar. 2026
-                    </span>
-                    <div class="flex flex-col">
+                    </li>
+                    <li>
                         <a
-                            href="/writeups/picoctf-2026"
-                            class="text-gray-200 font-medium hover:text-white transition-colors"
+                            href="https://linkedin.com/in/thomasha1310"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="LinkedIn"
+                            class="block hover:text-accent transition-colors"
                         >
-                            picoCTF 2026
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                                class="h-5 w-5"
+                                aria-hidden="true"
+                            >
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
+                            </svg>
                         </a>
-                        <p class="text-sm mt-1">
-                            Top 3% team globally, earned 13500 of 14500
-                            available points.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
+                    </li>
+                </ul>
+            </header>
 
-        <footer>
-            <hr />
-            <p class="text-sm">Handmade with ❤️ by Thomas Ha.</p>
-        </footer>
-    </section>
+            <main class="pt-16 lg:w-[54%] lg:py-24">
+                <section id="about" class="mb-20 scroll-mt-24 lg:mb-28">
+                    <h2 class="mb-6 text-xs font-bold uppercase tracking-widest text-ink lg:hidden">
+                        About
+                    </h2>
+                    <div class="space-y-4 leading-relaxed text-ink-muted">
+                        <p>[About paragraph 1 placeholder.]</p>
+                        <p>[About paragraph 2 placeholder.]</p>
+                    </div>
+                </section>
+
+                <section id="experience" class="mb-20 scroll-mt-24 lg:mb-28">
+                    <h2 class="mb-6 text-xs font-bold uppercase tracking-widest text-ink lg:hidden">
+                        Experience
+                    </h2>
+                    <div class="space-y-4 leading-relaxed text-ink-muted">
+                        <p>[Experience placeholder.]</p>
+                    </div>
+                </section>
+
+                <section id="projects" class="mb-20 scroll-mt-24 lg:mb-28">
+                    <h2 class="mb-6 text-xs font-bold uppercase tracking-widest text-ink lg:hidden">
+                        Projects
+                    </h2>
+                    <ol class="group/list space-y-6">
+                        {projects.map((entry) => (
+                            <ProjectListItem
+                                id={entry.id}
+                                title={entry.data.title}
+                                description={entry.data.description}
+                                date={entry.data.date}
+                                dateLabel={entry.data.dateLabel}
+                                tags={entry.data.tags}
+                            />
+                        ))}
+                    </ol>
+                </section>
+
+                <section id="writeups" class="mb-16 scroll-mt-24">
+                    <h2 class="mb-6 text-xs font-bold uppercase tracking-widest text-ink lg:hidden">
+                        Writeups
+                    </h2>
+                    <ol class="group/list space-y-6">
+                        {writeups.map((entry) => (
+                            <WriteupListItem
+                                id={entry.id}
+                                title={entry.data.title}
+                                description={entry.data.description}
+                                date={entry.data.date}
+                                dateLabel={entry.data.dateLabel}
+                                tags={entry.data.tags}
+                            />
+                        ))}
+                    </ol>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const navLinks = Array.from(
+            document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"),
+        );
+        const sections = navLinks
+            .map((link) => document.getElementById(link.dataset.navLink ?? ""))
+            .filter((el): el is HTMLElement => el !== null);
+
+        if (navLinks.length > 0 && sections.length > 0) {
+            const setActive = (id: string) => {
+                navLinks.forEach((link) => {
+                    const active = link.dataset.navLink === id;
+                    link.dataset.active = active ? "true" : "false";
+                    const indicator = link.querySelector(
+                        "[data-nav-indicator]",
+                    );
+                    link.classList.toggle("text-ink", active);
+                    link.classList.toggle("text-ink-muted", !active);
+                    if (indicator) {
+                        indicator.classList.toggle("w-16", active);
+                        indicator.classList.toggle("bg-ink", active);
+                        indicator.classList.toggle("w-8", !active);
+                        indicator.classList.toggle("bg-border", !active);
+                    }
+                });
+            };
+
+            let ticking = false;
+            const updateActiveLink = () => {
+                const marker = window.innerHeight * 0.35;
+                let activeId = sections[0].id;
+
+                sections.forEach((section) => {
+                    if (section.getBoundingClientRect().top <= marker) {
+                        activeId = section.id;
+                    }
+                });
+
+                setActive(activeId);
+                ticking = false;
+            };
+
+            window.addEventListener(
+                "scroll",
+                () => {
+                    if (!ticking) {
+                        window.requestAnimationFrame(updateActiveLink);
+                        ticking = true;
+                    }
+                },
+                { passive: true },
+            );
+
+            updateActiveLink();
+        }
+    </script>
 </Layout>

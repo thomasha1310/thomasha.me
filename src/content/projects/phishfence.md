@@ -2,8 +2,9 @@
 title: "PhishFence"
 description: "Phishing detection pipeline that explains its reasoning."
 date: "2025"
+dateLabel: "Summer 2025"
 tags:
-    - "python"
+    - "Python"
     - "machine learning"
     - "phishing"
 links:

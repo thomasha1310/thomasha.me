@@ -10,11 +10,17 @@ const linkSchema = z.object({
 const baseSchema = z.object({
     title: z.string(),
     description: z.string(),
-    date: z.string().optional(),
+    date: z.coerce.date(),
+    dateLabel: z.string().optional(),
     tags: z.array(z.string()).default([]),
     links: z.array(linkSchema).default([]),
     note: z.string().optional(),
     draft: z.boolean().default(false),
+});
+
+const projects = defineCollection({
+    loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/projects" }),
+    schema: baseSchema,
 });
 
 const writeups = defineCollection({
@@ -22,11 +28,4 @@ const writeups = defineCollection({
     schema: baseSchema,
 });
 
-const projects = defineCollection({
-    loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/projects" }),
-    schema: baseSchema.extend({
-        featured: z.boolean().default(false),
-    }),
-});
-
-export const collections = { writeups, projects };
+export const collections = { projects, writeups };

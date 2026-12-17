@@ -1,6 +1,8 @@
 ---
 title: "picoCTF 2026"
 description: "Top 3% team globally."
+date: "2026-03"
+dateLabel: "Mar 2026"
 tags:
     - "ctfs"
     - "cryptography"

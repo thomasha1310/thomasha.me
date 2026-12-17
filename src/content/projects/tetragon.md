@@ -1,7 +1,8 @@
 ---
 title: "tetragon"
 description: "Full-stack tournament logistics platform for real-time operations."
-date: "2025"
+date: "2026-05"
+dateLabel: "Spring 2026"
 tags:
     - "PostgreSQL"
     - "authentication"
