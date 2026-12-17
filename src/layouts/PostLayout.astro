@@ -3,6 +3,7 @@ import type { MarkdownHeading } from "astro";
 import Layout from "./Layout.astro";
 import "katex/dist/katex.min.css";
 import TagList from "../components/TagList.astro";
+import NavLink from "../components/NavLink.astro";
 
 interface Link {
     label: string;
@@ -39,7 +40,7 @@ const formattedDate =
         timeZone: "UTC",
     }).format(date);
 
-const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const tocHeadings = headings.filter((heading) => heading.depth === 2);
 ---
 
 <Layout description={description} title={title}>
@@ -95,21 +96,12 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
                             <p class="mb-3 font-mono text-xs uppercase tracking-widest text-ink-muted">
                                 Outline
                             </p>
-                            <ul class="flex flex-col gap-2 text-sm">
+                            <ul class="w-max">
                                 {tocHeadings.map((heading) => (
-                                    <li
-                                        class={
-                                            heading.depth === 3 ? "pl-3" : ""
-                                        }
-                                    >
-                                        <a
-                                            href={`#${heading.slug}`}
-                                            data-toc-link={heading.slug}
-                                            class="block text-ink-muted hover:text-ink transition-colors"
-                                        >
-                                            {heading.text}
-                                        </a>
-                                    </li>
+                                    <NavLink
+                                        id={heading.slug}
+                                        label={heading.text}
+                                    />
                                 ))}
                             </ul>
                         </nav>
@@ -169,36 +161,66 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
     </div>
 
     <script>
-        const tocLinks = Array.from(
-            document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]"),
+        const navLinks = Array.from(
+            document.querySelectorAll<HTMLAnchorElement>(
+                '[aria-label="Table of contents"] [data-nav-link]',
+            ),
         );
-        const sections = tocLinks
-            .map((link) => document.getElementById(link.dataset.tocLink ?? ""))
+        const sections = navLinks
+            .map((link) => document.getElementById(link.dataset.navLink ?? ""))
             .filter((el): el is HTMLElement => el !== null);
 
-        if (tocLinks.length > 0 && sections.length > 0) {
+        if (navLinks.length > 0 && sections.length > 0) {
             const setActive = (id: string) => {
-                tocLinks.forEach((link) => {
-                    const active = link.dataset.tocLink === id;
-                    link.classList.toggle("text-accent", active);
-                    link.classList.toggle("font-medium", active);
+                navLinks.forEach((link) => {
+                    const active = link.dataset.navLink === id;
+                    link.dataset.active = active ? "true" : "false";
+                    link.classList.toggle("text-ink", active);
                     link.classList.toggle("text-ink-muted", !active);
+                    const indicator = link.querySelector(
+                        "[data-nav-indicator]",
+                    );
+                    if (indicator) {
+                        indicator.classList.toggle("w-16", active);
+                        indicator.classList.toggle("bg-ink", active);
+                        indicator.classList.toggle("w-8", !active);
+                        indicator.classList.toggle("bg-border", !active);
+                    }
                 });
             };
 
-            const observer = new IntersectionObserver(
-                (entries) => {
-                    const visible = entries.find(
-                        (entry) => entry.isIntersecting,
-                    );
-                    if (visible?.target.id) {
-                        setActive(visible.target.id);
+            let ticking = false;
+            const updateActiveLink = () => {
+                const marker = window.innerHeight * 0.35;
+                let activeId = sections[0].id;
+
+                sections.forEach((section) => {
+                    if (section.getBoundingClientRect().top <= marker) {
+                        activeId = section.id;
+                    }
+                });
+
+                const pageBottom =
+                    document.documentElement.scrollHeight - window.innerHeight;
+                if (window.scrollY >= pageBottom - 1) {
+                    activeId = sections[sections.length - 1].id;
+                }
+
+                setActive(activeId);
+                ticking = false;
+            };
+
+            window.addEventListener(
+                "scroll",
+                () => {
+                    if (!ticking) {
+                        window.requestAnimationFrame(updateActiveLink);
+                        ticking = true;
                     }
                 },
-                { rootMargin: "0px 0px -75% 0px", threshold: 0 },
+                { passive: true },
             );
-
-            sections.forEach((section) => observer.observe(section));
+            updateActiveLink();
         }
     </script>
 </Layout>

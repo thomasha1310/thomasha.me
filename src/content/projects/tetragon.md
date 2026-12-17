@@ -17,13 +17,15 @@ note: "Built for the Sharon Math and Science Tournament."
 
 For years, the Sharon Math and Science Tournament has been run off of Google Sheets. Everything from attendance to scoreboards were placed in one (or more) massive spreadsheets with the barest of bare-bones access controls.
 
-Taking inspiration from the many in-house competition platforms used by similar competitions, I decided to create Tetragon: a unified platform for check-in, attendance, grading, proctor guides, and more.
+Taking inspiration from the many in-house competition platforms used by similar competitions, I decided to create Tetragon: a unified platform for check-in, attendance, grading, proctor guides, scoreboards, and analytics.
 
 ---
 
 ## Architecture
 
-Lorem ipsum.
+I designed Tetragon from the ground up to support dozens of concurrent users with robust role-based access control. The core tech stack was Next.js and PostgreSQL (via Supabase), and I used Supabase Auth for secure user authentication. I deployed Tetragon with a build-on-commit Vercel pipeline, ensuring continuous uptime for development and testing.
+
+Prior to the tournament, I ran extensive manual end-to-end testing with other tournament staff, helping us patch security vulnerabilities.
 
 ---
 

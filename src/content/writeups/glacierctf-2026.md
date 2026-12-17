@@ -5,7 +5,6 @@ date: "2026-09"
 dateLabel: "Sep 2026"
 tags:
     - "CTF"
-    - "cryptography"
 ---
 
 ## Debrief

@@ -15,7 +15,7 @@ links:
 note: "Built at BU RISE 2025 with Andrew Heejay Lee and Connor Lee."
 ---
 
-## motivation
+## Motivation
 
 Everyone knows that phishing emails are dangerous, and while machine learning is highly effective at detecting them, most modern pipelines act as black boxes. They output a binary decision without explaining why, forcing vulnerable individuals to blindly trust the algorithm.
 
@@ -25,7 +25,7 @@ Because of the scale of our project, we divided the work, and while my teammates
 
 ---
 
-## data preparation
+## Data preparation
 
 The most well-known online corpus of emails is the Enron corpus, which consists of mostly legitimate emails. We also added several datasets to supplement the number of phishing emails, including the Nazario corpus, for a [total of six publicly available datasets](https://github.com/thomasha1310/phishfence/blob/main/data/input/SOURCES.md).
 
@@ -39,7 +39,7 @@ To prevent overfitting to our specific dataset, we replaced all instances of the
 
 ---
 
-## outcome
+## Outcome
 
 After training the model using an 80/20 train-test split, we found that our pipeline achieved 99.3% accuracy, with precision and recall both above 99%, matching the performance of leading classifiers. More importantly, our explainability layer was able to provide human-readable explanations for each classification decision.
 
@@ -47,7 +47,7 @@ We presented our results at the RISE Poster Symposium, where we showcased a web 
 
 ---
 
-## limitations
+## Limitations
 
 When building a dataset for phishing, one major consideration is the ratio of legitimate to phishing emails. [Class imbalance can lead to heavily skewed models](https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets), but artificially balancing the dataset can also lead to prediction bias. In our case, we chose to use a larger set of phishing emails to better capture the diverse nature of phishing attacks. As a result, we must understand that the resulting model may be biased toward predicting phishing emails.
 
@@ -57,6 +57,6 @@ Our dataset also presents inherent limitations: all the emails are in English, a
 
 ---
 
-## future work
+## Future work
 
 Future research could focus on expanding the training data to include more languages and more recent phishing attacks. Additionally, the model could be improved to handle longer emails without chunking, perhaps by using a different architecture or by fine-tuning BERT for longer sequences. Finally, user studies could be conducted to evaluate the effectiveness of PhishFence's explanations in helping users make informed decisions about potential phishing emails.
