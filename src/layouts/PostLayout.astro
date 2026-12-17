@@ -1,55 +1,226 @@
 ---
-import "katex/dist/katex.min.css";
+import type { MarkdownHeading } from "astro";
 import Layout from "./Layout.astro";
+import "katex/dist/katex.min.css";
+import TagList from "../components/TagList.astro";
+import NavLink from "../components/NavLink.astro";
 
-const { title, description, date, tags, links } = Astro.props;
+interface Link {
+    label: string;
+    url: string;
+}
+
+interface Props {
+    title: string;
+    description: string;
+    date: Date;
+    dateLabel?: string;
+    tags?: string[];
+    links?: Link[];
+    note?: string;
+    headings?: MarkdownHeading[];
+}
+
+const {
+    title,
+    description,
+    date,
+    dateLabel,
+    tags = [],
+    links = [],
+    note,
+    headings = [],
+} = Astro.props;
+
+const formattedDate =
+    dateLabel ??
+    new Intl.DateTimeFormat("en-US", {
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+    }).format(date);
+
+const tocHeadings = headings.filter((heading) => heading.depth === 2);
 ---
 
-<Layout title={title} description={description}>
-    <a href="/" class="text-sm">return home </a>
-    <header class="mb-4 mt-4">
-        <h4 class="text-sm text-gray-500">{date}</h4>
-        <h1 class="mb-4">{title}</h1>
-        <p>{description}</p>
-        <div
-            class="flex flex-wrap gap-x-4 gap-y-2 my-4 font-mono text-sm text-gray-500 lowercase"
-        >
-            {
-                tags.map((tag: string) => (
-                    <span class="rounded border border-[#333] px-2 py-0.5">
-                        {tag}
-                    </span>
-                ))
-            }
-        </div>
-        {
-            links && links.length > 0 && (
-                <div class="flex gap-4 text-sm">
-                    {links.map((link: { label: string; url: string }) => (
-                        <a href={link.url} target="_blank">
-                            {link.label} ↗
-                        </a>
-                    ))}
-                </div>
-            )
-        }
-    </header>
+<Layout description={description} title={title}>
+    <div class="mx-auto max-w-5xl px-6 py-12 md:px-12 md:py-20">
+        <div class="lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16">
+            <aside class="mb-10 lg:mb-0">
+                <div class="lg:sticky lg:top-20 flex flex-col gap-8">
+                    <a
+                        href="/"
+                        class="group inline-flex items-center gap-2 text-sm font-medium text-ink-muted hover:text-accent transition-colors"
+                    >
+                        <span class="group-hover:-translate-x-1 transition-transform">
+                            ←
+                        </span>
+                        <span>back home</span>
+                    </a>
 
-    <article>
-        <hr />
-        <slot />
-        <hr />
-        <div class="flex gap-4 text-sm">
-            {
-                links &&
-                    links.length > 0 &&
-                    links.map((link: { label: string; url: string }) => (
-                        <a href={link.url} target="_blank">
-                            {link.label} ↗
-                        </a>
-                    ))
-            }
-            <a href="/">return home </a>
+                    <div class="flex flex-col gap-3 border-t border-border pt-6">
+                        <time
+                            datetime={date.toISOString()}
+                            class="font-mono text-xs uppercase tracking-wider text-ink-muted"
+                        >
+                            {formattedDate}
+                        </time>
+
+                        {links.length > 0 && (
+                            <div class="flex flex-col gap-1.5 text-sm">
+                                {links.map((link) => (
+                                    <a
+                                        href={link.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="group font-medium text-ink hover:text-accent transition-colors"
+                                    >
+                                        {link.label}
+                                        <span
+                                            class="inline-block ml-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                            aria-hidden="true"
+                                        >
+                                            ↗
+                                        </span>
+                                    </a>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+
+                    {tocHeadings.length > 0 && (
+                        <nav
+                            aria-label="Table of contents"
+                            class="hidden lg:block border-t border-border pt-6"
+                        >
+                            <p class="mb-3 font-mono text-xs uppercase tracking-widest text-ink-muted">
+                                Outline
+                            </p>
+                            <ul class="w-max">
+                                {tocHeadings.map((heading) => (
+                                    <NavLink
+                                        id={heading.slug}
+                                        label={heading.text}
+                                    />
+                                ))}
+                            </ul>
+                        </nav>
+                    )}
+                </div>
+            </aside>
+
+            <main class="min-w-0 max-w-2xl">
+                <header class="mb-8 border-b border-border pb-8">
+                    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink">
+                        {title}
+                    </h1>
+                    <p class="my-3 text-base sm:text-lg leading-relaxed text-ink-muted">
+                        {description}
+                    </p>
+                    {tags.length > 0 && <TagList tags={tags} />}
+                    {note && (
+                        <p class="mt-4 text-sm italic text-ink-muted">{note}</p>
+                    )}
+                </header>
+
+                <article class="article-body">
+                    <slot />
+                </article>
+
+                <footer class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-sm">
+                    <a
+                        href="/"
+                        class="group inline-flex items-center gap-2 text-sm font-medium text-ink-muted hover:text-accent transition-colors"
+                    >
+                        <span class="group-hover:-translate-x-1 transition-transform">
+                            ←
+                        </span>
+                        <span>back home</span>
+                    </a>
+                    <div class="flex flex-wrap gap-4">
+                        {links.map((link) => (
+                            <a
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="group font-medium text-ink hover:text-accent transition-colors"
+                            >
+                                {link.label}
+                                <span
+                                    class="inline-block ml-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                    aria-hidden="true"
+                                >
+                                    ↗
+                                </span>
+                            </a>
+                        ))}
+                    </div>
+                </footer>
+            </main>
         </div>
-    </article>
+    </div>
+
+    <script>
+        const navLinks = Array.from(
+            document.querySelectorAll<HTMLAnchorElement>(
+                '[aria-label="Table of contents"] [data-nav-link]',
+            ),
+        );
+        const sections = navLinks
+            .map((link) => document.getElementById(link.dataset.navLink ?? ""))
+            .filter((el): el is HTMLElement => el !== null);
+
+        if (navLinks.length > 0 && sections.length > 0) {
+            const setActive = (id: string) => {
+                navLinks.forEach((link) => {
+                    const active = link.dataset.navLink === id;
+                    link.dataset.active = active ? "true" : "false";
+                    link.classList.toggle("text-ink", active);
+                    link.classList.toggle("text-ink-muted", !active);
+                    const indicator = link.querySelector(
+                        "[data-nav-indicator]",
+                    );
+                    if (indicator) {
+                        indicator.classList.toggle("w-16", active);
+                        indicator.classList.toggle("bg-ink", active);
+                        indicator.classList.toggle("w-8", !active);
+                        indicator.classList.toggle("bg-border", !active);
+                    }
+                });
+            };
+
+            let ticking = false;
+            const updateActiveLink = () => {
+                const marker = window.innerHeight * 0.35;
+                let activeId = sections[0].id;
+
+                sections.forEach((section) => {
+                    if (section.getBoundingClientRect().top <= marker) {
+                        activeId = section.id;
+                    }
+                });
+
+                const pageBottom =
+                    document.documentElement.scrollHeight - window.innerHeight;
+                if (window.scrollY >= pageBottom - 1) {
+                    activeId = sections[sections.length - 1].id;
+                }
+
+                setActive(activeId);
+                ticking = false;
+            };
+
+            window.addEventListener(
+                "scroll",
+                () => {
+                    if (!ticking) {
+                        window.requestAnimationFrame(updateActiveLink);
+                        ticking = true;
+                    }
+                },
+                { passive: true },
+            );
+            updateActiveLink();
+        }
+    </script>
 </Layout>

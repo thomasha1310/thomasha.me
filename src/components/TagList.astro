@@ -1,0 +1,19 @@
+---
+interface Props {
+    tags: string[];
+    tone?: "surface" | "accent";
+    class?: string;
+}
+
+const { tags, tone = "surface", class: className = "" } = Astro.props;
+---
+
+{tags.length > 0 && (
+    <ul class:list={["flex flex-wrap gap-1.5", className]}>
+        {tags.map((tag) => (
+            <li class="rounded-full px-2.5 py-0.5 font-mono text-xs bg-accent/10 text-accent">
+                {tag}
+            </li>
+        ))}
+    </ul>
+)}

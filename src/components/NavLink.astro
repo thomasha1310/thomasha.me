@@ -1,0 +1,25 @@
+---
+interface Props {
+    id: string;
+    label: string;
+}
+
+const { id, label } = Astro.props;
+---
+
+<li>
+    <a
+        href={`#${id}`}
+        data-nav-link={id}
+        data-active="false"
+        class="group flex items-center py-3 text-ink-muted hover:text-ink data-[active=true]:text-ink transition-colors"
+    >
+        <span
+            data-nav-indicator
+            class="mr-4 h-px w-8 bg-border transition-all group-hover:w-16 group-hover:bg-ink group-data-[active=true]:w-16 group-data-[active=true]:bg-ink"
+        ></span>
+        <span class="text-xs font-light uppercase tracking-widest group-hover:font-semibold group-data-[active=true]:font-semibold">
+            {label}
+        </span>
+    </a>
+</li>
