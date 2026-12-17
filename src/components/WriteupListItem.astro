@@ -10,14 +10,7 @@ interface Props {
     tags?: string[];
 }
 
-const {
-    id,
-    title,
-    description,
-    date,
-    dateLabel,
-    tags = [],
-} = Astro.props;
+const { id, title, description, date, dateLabel, tags = [] } = Astro.props;
 
 const formattedDate =
     dateLabel ??
@@ -28,7 +21,7 @@ const formattedDate =
     }).format(date);
 ---
 
-<li class="transition-opacity lg:group-hover/list:opacity-50 lg:hover:!opacity-100">
+<li class="transition-opacity lg:group-hover/list:opacity-50 lg:hover:opacity-100!">
     <a
         href={`/writeups/${id}`}
         class="group relative grid gap-2 rounded-lg p-4 -mx-4 transition-colors hover:bg-surface sm:grid-cols-8 sm:gap-6"

@@ -19,34 +19,26 @@ const writeups = (
     description="Aspiring vulnerability researcher and software engineer."
 >
     <div class="mx-auto min-h-screen max-w-6xl px-6 py-12 md:px-12 md:py-20 lg:px-20 lg:py-0">
-        <div class="lg:flex lg:justify-between lg:gap-12">
-            <header class="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[46%] lg:flex-col lg:justify-between lg:py-24">
-                <div>
-                    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-ink">
-                        <a href="/">Thomas Ha</a>
-                    </h1>
-                    <h2 class="mt-3 text-lg sm:text-xl font-medium tracking-tight text-ink">
-                        Applied Math + Computer Science @ Brown
-                    </h2>
-                    <p class="mt-4 max-w-xs leading-normal text-ink-muted">
-                        I'm an aspiring cybersecurity vulnerability researcher
-                        and software engineer.
-                    </p>
+        <div
+            data-layout-grid
+            class="lg:grid lg:grid-cols-[46%_54%] lg:gap-x-12"
+        >
+            <header
+                data-sticky-header
+                class="z-30 bg-paper lg:col-start-1 lg:row-start-1 lg:row-span-4 lg:self-start lg:sticky lg:top-0 lg:pt-24 lg:pb-6"
+            >
+                <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-ink">
+                    <a href="/">Thomas Ha</a>
+                </h1>
+                <h2 class="mt-3 text-lg sm:text-xl font-medium tracking-tight text-ink">
+                    Applied Math + Computer Science @ Brown
+                </h2>
+                <p class="mt-4 max-w-xs leading-normal text-ink-muted">
+                    I'm an aspiring cybersecurity vulnerability researcher and
+                    software engineer.
+                </p>
 
-                    <nav
-                        class="hidden lg:block mt-16"
-                        aria-label="In-page navigation"
-                    >
-                        <ul class="w-max">
-                            <NavLink id="about" label="About" />
-                            <NavLink id="experience" label="Experience" />
-                            <NavLink id="projects" label="Projects" />
-                            <NavLink id="writeups" label="Writeups" />
-                        </ul>
-                    </nav>
-                </div>
-
-                <ul class="mt-8 flex items-center gap-5 text-ink-muted">
+                <ul class="mt-6 flex items-center gap-5 text-ink-muted">
                     <li>
                         <a
                             href="https://github.com/thomasha1310"
@@ -88,83 +80,167 @@ const writeups = (
                 </ul>
             </header>
 
-            <main class="pt-16 lg:w-[54%] lg:py-24">
-                <section id="about" class="mb-20 scroll-mt-24 lg:mb-28">
-                    <h2 class="mb-6 text-xs font-bold uppercase tracking-widest text-ink lg:hidden">
-                        About
-                    </h2>
-                    <div class="space-y-4 leading-relaxed text-ink-muted">
-                        <p>[About paragraph 1 placeholder.]</p>
-                        <p>[About paragraph 2 placeholder.]</p>
-                    </div>
-                </section>
+            <section
+                id="about"
+                class="pt-16 pb-20 scroll-mt-24 lg:col-start-2 lg:row-start-1 lg:pt-24 lg:pb-28"
+            >
+                <h2 class="mb-6 text-xs font-bold uppercase tracking-widest text-ink lg:hidden">
+                    About
+                </h2>
+                <div class="space-y-4 leading-relaxed text-ink-muted">
+                    <p>Hi! I'm Thomas.</p>
+                    <p>
+                        I spend my time learning about cybersecurity,
+                        participating in CTFs, and building robust software.
+                        Recently, I've been working as part of Brown Space
+                        Engineering on{" "}
+                        <a
+                            href="https://github.com/BrownSpaceEngineering/PVDXosV2"
+                            target="_blank"
+                        >
+                            PVDXos
+                        </a>
+                        , a radiation-resilient operating system for a CubeSat
+                        launching next semester. I'm also involved with{" "}
+                        <a href="https://hackatbrown.org/" target="_blank">
+                            Hack@Brown
+                        </a>{" "}
+                        and{" "}
+                        <span class="text-accent font-medium">
+                            cyBearSec@Brown
+                        </span>
+                        .
+                    </p>
+                    <p>
+                        On the side, I'm currently experimenting with building
+                        AI agents and writing my own programming language, all
+                        while learning Rust.
+                    </p>
+                </div>
+            </section>
 
-                <section id="experience" class="mb-20 scroll-mt-24 lg:mb-28">
-                    <h2 class="mb-6 text-xs font-bold uppercase tracking-widest text-ink lg:hidden">
-                        Experience
-                    </h2>
-                    <div class="space-y-4 leading-relaxed text-ink-muted">
-                        <p>[Experience placeholder.]</p>
-                    </div>
-                </section>
+            <div class="hidden lg:block lg:col-start-1 lg:row-start-2 relative">
+                <div class="absolute inset-x-0 top-0 -bottom-12">
+                    <ul
+                        data-sticky-nav="experience"
+                        class="sticky top-(--nav-top,20rem) z-10 w-max"
+                    >
+                        <NavLink id="experience" label="Experience" />
+                    </ul>
+                </div>
+            </div>
 
-                <section id="projects" class="mb-20 scroll-mt-24 lg:mb-28">
-                    <h2 class="mb-6 text-xs font-bold uppercase tracking-widest text-ink lg:hidden">
-                        Projects
-                    </h2>
-                    <ol class="group/list space-y-6">
-                        {projects.map((entry) => (
-                            <ProjectListItem
-                                id={entry.id}
-                                title={entry.data.title}
-                                description={entry.data.description}
-                                date={entry.data.date}
-                                dateLabel={entry.data.dateLabel}
-                                tags={entry.data.tags}
-                            />
-                        ))}
-                    </ol>
-                </section>
+            <section
+                id="experience"
+                class="pb-20 scroll-mt-24 lg:scroll-mt-(--nav-top,20rem) lg:col-start-2 lg:row-start-2 lg:pb-28"
+            >
+                <h2 class="mb-6 text-xs font-bold uppercase tracking-widest text-ink lg:hidden">
+                    Experience
+                </h2>
+                <div class="space-y-4 leading-relaxed text-ink-muted">
+                    <p>[Experience placeholder.]</p>
+                </div>
+            </section>
 
-                <section id="writeups" class="mb-16 scroll-mt-24">
-                    <h2 class="mb-6 text-xs font-bold uppercase tracking-widest text-ink lg:hidden">
-                        Writeups
-                    </h2>
-                    <ol class="group/list space-y-6">
-                        {writeups.map((entry) => (
-                            <WriteupListItem
-                                id={entry.id}
-                                title={entry.data.title}
-                                description={entry.data.description}
-                                date={entry.data.date}
-                                dateLabel={entry.data.dateLabel}
-                                tags={entry.data.tags}
-                            />
-                        ))}
-                    </ol>
-                </section>
-            </main>
+            <div class="hidden lg:block lg:col-start-1 lg:row-start-3 relative">
+                <div class="absolute inset-x-0 top-0 -bottom-12">
+                    <ul
+                        data-sticky-nav="projects"
+                        class="sticky top-(--nav-top,20rem) z-11 w-max"
+                    >
+                        <NavLink id="projects" label="Projects" />
+                    </ul>
+                </div>
+            </div>
+
+            <section
+                id="projects"
+                class="pb-20 scroll-mt-24 lg:scroll-mt-(--nav-top,20rem) lg:col-start-2 lg:row-start-3 lg:pb-28"
+            >
+                <h2 class="mb-6 text-xs font-bold uppercase tracking-widest text-ink lg:hidden">
+                    Projects
+                </h2>
+                <ol class="group/list space-y-6">
+                    {projects.map((entry) => (
+                        <ProjectListItem
+                            id={entry.id}
+                            title={entry.data.title}
+                            description={entry.data.description}
+                            date={entry.data.date}
+                            dateLabel={entry.data.dateLabel}
+                            tags={entry.data.tags}
+                        />
+                    ))}
+                </ol>
+            </section>
+
+            <div class="hidden lg:block lg:col-start-1 lg:row-start-4 relative">
+                <div class="absolute inset-x-0 top-0 bottom-0">
+                    <ul
+                        data-sticky-nav="writeups"
+                        class="sticky top-(--nav-top,20rem) z-12 w-max"
+                    >
+                        <NavLink id="writeups" label="Writeups" />
+                    </ul>
+                </div>
+            </div>
+
+            <section
+                id="writeups"
+                class="pb-16 scroll-mt-24 lg:scroll-mt-(--nav-top,20rem) lg:col-start-2 lg:row-start-4 lg:pb-24"
+            >
+                <h2 class="mb-6 text-xs font-bold uppercase tracking-widest text-ink lg:hidden">
+                    Writeups
+                </h2>
+                <ol class="group/list space-y-6">
+                    {writeups.map((entry) => (
+                        <WriteupListItem
+                            id={entry.id}
+                            title={entry.data.title}
+                            description={entry.data.description}
+                            date={entry.data.date}
+                            dateLabel={entry.data.dateLabel}
+                            tags={entry.data.tags}
+                        />
+                    ))}
+                </ol>
+            </section>
         </div>
     </div>
 
     <script>
-        const navLinks = Array.from(
-            document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"),
+        const grid = document.querySelector<HTMLElement>("[data-layout-grid]");
+        const header = document.querySelector<HTMLElement>(
+            "[data-sticky-header]",
         );
-        const sections = navLinks
-            .map((link) => document.getElementById(link.dataset.navLink ?? ""))
-            .filter((el): el is HTMLElement => el !== null);
+        const navWrappers = Array.from(
+            document.querySelectorAll<HTMLElement>("[data-sticky-nav]"),
+        );
 
-        if (navLinks.length > 0 && sections.length > 0) {
-            const setActive = (id: string) => {
-                navLinks.forEach((link) => {
-                    const active = link.dataset.navLink === id;
+        if (grid && header && navWrappers.length > 0) {
+            let navTop = 0;
+
+            const syncNavTop = () => {
+                navTop = header.offsetHeight;
+                grid.style.setProperty("--nav-top", `${navTop}px`);
+            };
+
+            const setActive = (activeIndex: number) => {
+                navWrappers.forEach((wrapper, index) => {
+                    const link =
+                        wrapper.querySelector<HTMLAnchorElement>(
+                            "[data-nav-link]",
+                        );
+                    if (!link) return;
+
+                    const active = index === activeIndex;
                     link.dataset.active = active ? "true" : "false";
+                    link.classList.toggle("text-ink", active);
+                    link.classList.toggle("text-ink-muted", !active);
+
                     const indicator = link.querySelector(
                         "[data-nav-indicator]",
                     );
-                    link.classList.toggle("text-ink", active);
-                    link.classList.toggle("text-ink-muted", !active);
                     if (indicator) {
                         indicator.classList.toggle("w-16", active);
                         indicator.classList.toggle("bg-ink", active);
@@ -175,32 +251,53 @@ const writeups = (
             };
 
             let ticking = false;
-            const updateActiveLink = () => {
-                const marker = window.innerHeight * 0.35;
-                let activeId = sections[0].id;
+            const update = () => {
+                let activeIndex = -1;
 
-                sections.forEach((section) => {
-                    if (section.getBoundingClientRect().top <= marker) {
-                        activeId = section.id;
+                navWrappers.forEach((wrapper, index) => {
+                    const rect = wrapper.getBoundingClientRect();
+                    const height = rect.height || 40;
+                    const next = navWrappers[index + 1];
+
+                    if (rect.top <= navTop + height * 0.5) {
+                        activeIndex = index;
                     }
+
+                    let opacity = 1;
+                    if (next) {
+                        const nextTop = next.getBoundingClientRect().top;
+                        if (nextTop < navTop + height) {
+                            opacity = Math.max(
+                                0,
+                                Math.min(1, (nextTop - navTop) / height),
+                            );
+                        }
+                    }
+
+                    wrapper.style.opacity = String(opacity);
+                    wrapper.style.pointerEvents =
+                        opacity < 0.05 ? "none" : "auto";
                 });
 
-                setActive(activeId);
+                setActive(activeIndex);
                 ticking = false;
             };
 
-            window.addEventListener(
-                "scroll",
-                () => {
-                    if (!ticking) {
-                        window.requestAnimationFrame(updateActiveLink);
-                        ticking = true;
-                    }
-                },
-                { passive: true },
-            );
+            const onScroll = () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(update);
+                    ticking = true;
+                }
+            };
 
-            updateActiveLink();
+            syncNavTop();
+            update();
+
+            window.addEventListener("scroll", onScroll, { passive: true });
+            window.addEventListener("resize", () => {
+                syncNavTop();
+                update();
+            });
         }
     </script>
 </Layout>

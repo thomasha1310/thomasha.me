@@ -4,18 +4,18 @@ description: "Top 3% team globally."
 date: "2026-03"
 dateLabel: "Mar 2026"
 tags:
-    - "ctfs"
+    - "CTF"
     - "cryptography"
 links:
     - label: "Our team"
       url: "https://learn.cylabacademy.org/teams/17496"
 ---
 
-## debrief
+## Debrief
 
-Our team closed out picoCTF 2026 with 13,500 of 14,500 available points, placing us in the top 3% of teams globally. We struggled to solve the most difficult reverse engineering and web exploitation challenges ([JITFP](https://learn.cylabacademy.org/library/737) and [paper-2](https://learn.cylabacademy.org/library/726), respectively), but we were able to solve every other challenge in the competition.
+Our team closed out picoCTF 2026 with 13,500 of 14,500 available points, placing us in the top 3% of teams globally. Despite struggling with [JITFP](https://learn.cylabacademy.org/library/737) and [paper-2](https://learn.cylabacademy.org/library/726), we ultimately managed to clear almost every challenge.
 
-I found two cryptography challenges particularly interesting. [One](https://learn.cylabacademy.org/library/702) makes use of a sloppy weakness in a particular implementation of RSA, and the [other](https://learn.cylabacademy.org/library/711) involved abusing lattice-based cryptography.
+I found two cryptography challenges particularly interesting. The [first](https://learn.cylabacademy.org/library/702) makes use of a sloppy weakness in a particular implementation of RSA, and the [second](https://learn.cylabacademy.org/library/711) involves abusing lattice-based cryptography.
 
 ---
 
@@ -253,7 +253,3 @@ $$
 Since the Euclidean norm of the target vector is significantly less than the Gaussian heuristic, we can be reasonably confident that a basis reduction algorithm (which technically provides an _estimate_ of the shortest vector) will most likely find the _actual_ shortest vector, which in our case contains $\mathbf{f}$.
 
 When reviewing this challenge after the event ended, I found [these slides](https://www.ias.edu/sites/default/files/PCMISlidesX1.pdf) incredibly helpful.
-
----
-
-## outcome
