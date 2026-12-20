@@ -7,7 +7,7 @@ tags:
     - "CTF"
     - "cryptography"
 links:
-    - label: "Our team"
+    - label: "our team"
       url: "https://learn.cylabacademy.org/teams/17496"
 ---
 
